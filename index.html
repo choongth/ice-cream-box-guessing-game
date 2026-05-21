@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ice Cream Box Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOBBY SCREEN -->
+  <div id="screen-lobby" class="screen active">
+    <h1 class="title">🍧 Ice Cream Box<br>Guessing Game</h1>
+    <p class="subtitle">Play with a friend online!</p>
+    <div class="lobby-card">
+      <input id="input-name" type="text" placeholder="Your name" maxlength="16" />
+      <div class="lobby-buttons">
+        <button id="btn-create" class="btn btn-primary">Create Room</button>
+        <div class="divider">or</div>
+        <div class="join-row">
+          <input id="input-room-code" type="text" placeholder="Room code" maxlength="6" />
+          <button id="btn-join" class="btn btn-secondary">Join</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAITING SCREEN (host waits for guest) -->
+  <div id="screen-waiting" class="screen">
+    <h2>Waiting for friend...</h2>
+    <div class="room-code-display">
+      <p>Share this code:</p>
+      <div id="display-room-code" class="big-code">------</div>
+      <button id="btn-copy-code" class="btn btn-ghost">Copy</button>
+    </div>
+    <p class="waiting-hint">Your friend enters this code to join.</p>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="scoreboard">
+      <div class="player-score" id="score-p1">
+        <span class="player-name" id="name-p1">Player 1</span>
+        <span class="score" id="pts-p1">0</span>
+      </div>
+      <div class="vs">VS</div>
+      <div class="player-score" id="score-p2">
+        <span class="score" id="pts-p2">0</span>
+        <span class="player-name" id="name-p2">Player 2</span>
+      </div>
+    </div>
+
+    <h2 class="game-title">What's inside the box?</h2>
+
+    <!-- Ice cream box -->
+    <div id="box-container">
+      <div id="box" class="box">
+        <div class="box-lid">
+          <div class="box-lid-inner"></div>
+        </div>
+        <div class="box-body">
+          <div class="box-stripe"></div>
+        </div>
+        <div id="box-reveal" class="box-reveal hidden">
+          <span id="reveal-emoji" class="reveal-emoji"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Host: pick what goes in the box -->
+    <div id="host-pick-area" class="guess-area hidden">
+      <p class="guess-prompt">Secretly choose what's inside:</p>
+      <div class="cards">
+        <button class="host-card card" data-pick="icecream">
+          <span class="card-emoji">🍧</span>
+          <span class="card-label">Ice Cream</span>
+        </button>
+        <button class="host-card card" data-pick="fish">
+          <span class="card-emoji">🐟🦐</span>
+          <span class="card-label">Fish &amp; Prawn</span>
+        </button>
+      </div>
+      <button id="btn-done" class="btn btn-primary" disabled>Done</button>
+    </div>
+    <p id="label-host-waiting" class="hint hidden">Waiting for your friend to fill the box...</p>
+
+    <!-- Guest: guess cards -->
+    <div id="guess-area" class="guess-area hidden">
+      <p class="guess-prompt">Quick! Guess what's inside:</p>
+      <div class="cards">
+        <button class="card" data-choice="icecream">
+          <span class="card-emoji">🍧</span>
+          <span class="card-label">Ice Cream</span>
+        </button>
+        <button class="card" data-choice="fish">
+          <span class="card-emoji">🐟🦐</span>
+          <span class="card-label">Fish &amp; Prawn</span>
+        </button>
+      </div>
+    </div>
+
+    <p id="label-guest-waiting" class="hint hidden">Waiting for your friend to guess...</p>
+
+    <!-- Result overlay -->
+    <div id="result-overlay" class="result-overlay hidden">
+      <div class="result-card">
+        <div id="result-emoji" class="result-emoji"></div>
+        <div id="result-message" class="result-message"></div>
+        <div id="result-detail" class="result-detail"></div>
+        <button id="btn-next-round" class="btn btn-primary">Next Round</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

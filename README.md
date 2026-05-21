@@ -4,6 +4,10 @@ A real-time 2-player guessing game. One player secretly fills a box — the othe
 
 ---
 
+Link to the game: https://ice-cream-box-guessing-game.netlify.app/
+
+---
+
 ## How to Play
 
 1. **Host** enters their name and clicks **Create Room** → shares the 6-letter code with a friend.
